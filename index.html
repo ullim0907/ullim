@@ -168,21 +168,25 @@
     gap:8px;
   }
 
-  /* ---------- Anseong notice box (top bar, anyone can edit) ----------
-     Sized in JS (syncNoticeBoxSize) to exactly match: height = one
-     미배정(unassigned) tray card's height, width = 2x a tray card's width.
-     --notice-h / --notice-w fall back to a sane estimate until a real
-     card exists in the DOM to measure. */
-  :root{ --notice-h:78px; --notice-w:460px; }
+  /* ---------- Anseong notice box (controls row, anyone can edit) ----------
+     Sits right before the week-nav box, with the same gap as between
+     week-nav and the search box (.controls' own gap:8px handles that —
+     .notice-wrap is just another flex child of .controls).
+     Height is sized in JS (syncNoticeBoxSize) to exactly match one
+     미배정(unassigned) tray card's height; width is fixed, sized to
+     comfortably fit the 40-char-per-line limit rather than tied to card
+     width. --notice-h falls back to a sane estimate until a real card
+     exists in the DOM to measure. */
+  :root{ --notice-h:78px; }
+  .notice-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:4px;}
   .notice-box{
-    position:relative;
-    width:var(--notice-w);
+    width:320px;
     height:var(--notice-h);
     flex:none;
     background:var(--surface);
     border:1px solid var(--line-strong);
     border-radius:9px;
-    padding:9px 10px 7px 10px;
+    padding:7px 10px;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -195,25 +199,14 @@
     transform:translateY(-1px);
     box-shadow:0 4px 10px rgba(20,18,14,0.14);
   }
-  /* "안성센터 알림" tag, pinned to the top-left corner of the box — styled
-     as a red-toned variant of the .conn-flag pill. Sits on .notice-box
-     itself (not inside the clipped text wrapper below) so the part that
-     hangs outside the box border is never cut off. */
+  /* "안성센터 알림" tag — same dot + font as .conn-flag (which it extends),
+     just in the red/wip color tones instead of green, sitting in normal
+     flow above the box so it never overlaps it. */
   .notice-tag{
-    position:absolute;
-    top:-10px;
-    left:-10px;
-    display:inline-block;
-    font-size:0.68rem;
-    font-weight:700;
-    padding:2px 9px;
-    border-radius:20px;
+    margin-top:0;
     color:var(--wip-text);
     background:var(--wip-bg);
-    border:1px solid var(--wip-border);
-    box-shadow:0 1px 3px rgba(20,18,14,0.3);
-    white-space:nowrap;
-    z-index:1;
+    border-color:var(--wip-border);
   }
   .notice-lines{display:flex; flex-direction:column; gap:1px; min-height:0; flex:1; justify-content:center; overflow:hidden;}
   .notice-line{
@@ -227,8 +220,8 @@
     overflow:hidden;
     text-overflow:ellipsis;
   }
-  .notice-num{flex:none; color:var(--ink-soft); display:flex; align-items:center;}
-  .notice-num svg{width:11px; height:11px;}
+  .notice-num{flex:none; color:var(--ink); display:flex; align-items:center;}
+  .notice-num svg{width:14px; height:14px;}
   .notice-text{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .notice-text:empty::before{content:"-"; color:var(--ink-soft); font-weight:400;}
 
@@ -1078,20 +1071,22 @@
         <p class="sub">더울림코퍼레이션 · 컨버팅 1호기 · 실시간 공유 화면</p>
         <span class="conn-flag" id="connFlag" data-state="wait">● 연결 확인 중...</span>
       </div>
-      <div class="notice-box" id="noticeBox" tabindex="0" role="button" title="클릭해서 안성 알림을 편집하세요">
-        <span class="notice-tag" aria-hidden="true">안성센터 알림</span>
-        <div class="notice-lines" id="noticeLines">
-          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText1"></span></div>
-          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText2"></span></div>
-          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText3"></span></div>
-        </div>
-      </div>
       <div class="topbar-actions">
         <div class="view-tabs">
           <button class="view-tab" id="tabBoard" type="button">스케줄보드</button>
           <button class="view-tab" id="tabRaw" type="button">Raw Data</button>
         </div>
         <div class="controls">
+          <div class="notice-wrap">
+            <span class="conn-flag notice-tag" aria-hidden="true">🔴 안성센터 알림</span>
+            <div class="notice-box" id="noticeBox" tabindex="0" role="button" title="클릭해서 안성 알림을 편집하세요">
+              <div class="notice-lines" id="noticeLines">
+                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText1"></span></div>
+                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText2"></span></div>
+                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText3"></span></div>
+              </div>
+            </div>
+          </div>
           <div class="week-nav">
             <button id="prevWeek" title="이전 주">◀</button>
             <span class="week-range num" id="weekRange">-</span>
@@ -2540,17 +2535,17 @@
     toast("안성 알림이 저장되었습니다");
   });
 
-  // Keep the notice box's size locked to an actual 미배정 카드's dimensions:
-  // height = one tray card's height, width = 2x a tray card's width. Cards
-  // only exist once Firestore data arrives, so this re-measures after every
-  // renderAll() (cheap no-op once sizes stop changing) and on window resize.
+  // Keep the notice box's height locked to an actual 미배정 카드's height.
+  // Width is fixed in CSS (sized for the 40-char-per-line limit, not tied
+  // to card width). Cards only exist once Firestore data arrives, so this
+  // re-measures after every renderAll() (cheap no-op once it stops
+  // changing) and on window resize.
   function syncNoticeBoxSize(){
     var sample = unassigned.querySelector(".card") || grid.querySelector(".card");
     if (!sample) return;
     var rect = sample.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!rect.height) return;
     document.documentElement.style.setProperty("--notice-h", Math.round(rect.height) + "px");
-    document.documentElement.style.setProperty("--notice-w", Math.round(rect.width * 2) + "px");
   }
   window.addEventListener("resize", syncNoticeBoxSize);
 
