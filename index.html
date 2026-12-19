@@ -152,7 +152,7 @@
   }
   .topbar-row{
     display:flex;
-    align-items:flex-start;
+    align-items:flex-end;
     justify-content:space-between;
     gap:16px;
     flex-wrap:wrap;
@@ -182,7 +182,7 @@
     background:var(--surface);
     border:1px solid var(--line-strong);
     border-radius:9px;
-    padding:7px 10px 7px 30px;
+    padding:9px 10px 7px 10px;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -195,40 +195,42 @@
     transform:translateY(-1px);
     box-shadow:0 4px 10px rgba(20,18,14,0.14);
   }
-  /* speaker icon badge, pinned to the top-left corner of the box. Sits on
-     .notice-box itself (not inside the clipped text wrapper below) so the
-     part that hangs outside the box border is never cut off. */
-  .notice-icon{
+  /* "안성센터 알림" tag, pinned to the top-left corner of the box — styled
+     as a red-toned variant of the .conn-flag pill. Sits on .notice-box
+     itself (not inside the clipped text wrapper below) so the part that
+     hangs outside the box border is never cut off. */
+  .notice-tag{
     position:absolute;
-    top:-12px;
-    left:-12px;
-    width:30px;
-    height:30px;
-    border-radius:50%;
-    background:var(--accent);
-    color:#fbfbf9;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border:2.5px solid var(--surface);
-    box-shadow:0 2px 6px rgba(20,18,14,0.4);
+    top:-10px;
+    left:-10px;
+    display:inline-block;
+    font-size:0.68rem;
+    font-weight:700;
+    padding:2px 9px;
+    border-radius:20px;
+    color:var(--wip-text);
+    background:var(--wip-bg);
+    border:1px solid var(--wip-border);
+    box-shadow:0 1px 3px rgba(20,18,14,0.3);
+    white-space:nowrap;
     z-index:1;
   }
-  .notice-icon svg{width:17px; height:17px;}
   .notice-lines{display:flex; flex-direction:column; gap:1px; min-height:0; flex:1; justify-content:center; overflow:hidden;}
   .notice-line{
     display:flex;
     align-items:baseline;
     gap:5px;
     font-size:0.76rem;
+    font-weight:700;
     color:var(--ink);
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
   }
-  .notice-num{flex:none; color:var(--ink-soft); font-weight:700;}
+  .notice-num{flex:none; color:var(--ink-soft); display:flex; align-items:center;}
+  .notice-num svg{width:11px; height:11px;}
   .notice-text{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .notice-text:empty::before{content:"-"; color:var(--ink-soft);}
+  .notice-text:empty::before{content:"-"; color:var(--ink-soft); font-weight:400;}
 
   .notice-edit-row{
     display:flex;
@@ -1077,17 +1079,11 @@
         <span class="conn-flag" id="connFlag" data-state="wait">● 연결 확인 중...</span>
       </div>
       <div class="notice-box" id="noticeBox" tabindex="0" role="button" title="클릭해서 안성 알림을 편집하세요">
-        <span class="notice-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3 9v6h4l5 5V4L7 9H3z"></path>
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path>
-            <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
-          </svg>
-        </span>
+        <span class="notice-tag" aria-hidden="true">안성센터 알림</span>
         <div class="notice-lines" id="noticeLines">
-          <div class="notice-line"><span class="notice-num">▶</span><span class="notice-text" id="noticeText1"></span></div>
-          <div class="notice-line"><span class="notice-num">▶</span><span class="notice-text" id="noticeText2"></span></div>
-          <div class="notice-line"><span class="notice-num">▶</span><span class="notice-text" id="noticeText3"></span></div>
+          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText1"></span></div>
+          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText2"></span></div>
+          <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText3"></span></div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1358,18 +1354,18 @@
 <dialog id="noticeDialog">
   <div class="dlg-inner">
     <h2>안성 알림 편집</h2>
-    <p class="dlg-sub">누구나 입력·수정할 수 있는 공지입니다. 한 줄당 최대 30자까지 입력할 수 있습니다.</p>
+    <p class="dlg-sub">누구나 입력·수정할 수 있는 공지입니다. 한 줄당 최대 40자까지 입력할 수 있습니다.</p>
     <div class="notice-edit-row">
       <span class="notice-edit-num">1.</span>
-      <input type="text" id="noticeInput1" maxlength="30" placeholder="알림 내용을 입력하세요" />
+      <input type="text" id="noticeInput1" maxlength="40" placeholder="알림 내용을 입력하세요" />
     </div>
     <div class="notice-edit-row">
       <span class="notice-edit-num">2.</span>
-      <input type="text" id="noticeInput2" maxlength="30" placeholder="알림 내용을 입력하세요" />
+      <input type="text" id="noticeInput2" maxlength="40" placeholder="알림 내용을 입력하세요" />
     </div>
     <div class="notice-edit-row">
       <span class="notice-edit-num">3.</span>
-      <input type="text" id="noticeInput3" maxlength="30" placeholder="알림 내용을 입력하세요" />
+      <input type="text" id="noticeInput3" maxlength="40" placeholder="알림 내용을 입력하세요" />
     </div>
     <div class="dlg-actions">
       <button class="btn ghost" id="noticeCancel">취소</button>
@@ -2491,7 +2487,7 @@
   // open/no-login pattern as everything else in this app. Exactly 3 lines,
   // each permanently numbered "1."/"2."/"3." and capped at 30 characters.
   var NOTICE_LINES = 3;
-  var NOTICE_MAXLEN = 30;
+  var NOTICE_MAXLEN = 40;
   var noticeDoc = null; // Firestore doc reference (notices/anseong)
   var noticeState = {line1: "", line2: "", line3: ""};
   var noticeBox = document.getElementById("noticeBox");
