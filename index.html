@@ -189,7 +189,7 @@
   :root{ --notice-h:78px; }
   .notice-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:4px;}
   .notice-box{
-    width:500px;
+    width:410px;
     height:var(--notice-h);
     flex:none;
     background:var(--surface);
@@ -248,7 +248,8 @@
     color:var(--ink-soft);
   }
   .notice-edit-row input{
-    flex:1;
+    flex:none;
+    width:415px;
     min-width:0;
     background:var(--surface-2);
     border:1px solid var(--line);
@@ -763,6 +764,7 @@
     box-shadow:0 20px 60px rgba(0,0,0,0.25);
   }
   #detailDialog{width:min(940px, 96vw);}
+  #noticeDialog{width:min(500px, 92vw);}
   #detailDialog .dlg-inner{max-height:92vh; overflow-y:auto;}
   .detail-main{
     display:grid;
