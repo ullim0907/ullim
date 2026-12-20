@@ -157,10 +157,20 @@
     gap:16px;
     flex-wrap:wrap;
   }
-  /* right-hand column: view tabs stacked above the controls row. Neither
-     child is stretched (align-items:flex-end), so whichever row is wider
-     (normally .controls) sets the column's width and the narrower row's
-     right edge lines up with it automatically — no hardcoded widths. */
+  /* topbar-right: notice box (left) + tabs/controls column (right), both
+     bottom-aligned to each other. The outer .topbar-row (also
+     align-items:flex-end) then lines this whole cluster's bottom up with
+     the title block's bottom (실시간 연결됨 배지). */
+  .topbar-right{
+    display:flex;
+    align-items:flex-end;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  /* tabs stacked above the controls row. Neither child is stretched
+     (align-items:flex-end), so whichever row is wider (normally .controls)
+     sets the column's width and the narrower row's right edge lines up
+     with it automatically — no hardcoded widths. */
   .topbar-actions{
     display:flex;
     flex-direction:column;
@@ -168,10 +178,9 @@
     gap:8px;
   }
 
-  /* ---------- Anseong notice box (controls row, anyone can edit) ----------
-     Sits right before the week-nav box, with the same gap as between
-     week-nav and the search box (.controls' own gap:8px handles that —
-     .notice-wrap is just another flex child of .controls).
+  /* ---------- Anseong notice box (top bar, anyone can edit) ----------
+     Sits to the left of the tabs/controls column, bottom-aligned with the
+     controls row (week-nav/search/카드생성) via .topbar-right above.
      Height is sized in JS (syncNoticeBoxSize) to exactly match one
      미배정(unassigned) tray card's height; width is fixed, sized to
      comfortably fit the 40-char-per-line limit rather than tied to card
@@ -1071,36 +1080,38 @@
         <p class="sub">더울림코퍼레이션 · 컨버팅 1호기 · 실시간 공유 화면</p>
         <span class="conn-flag" id="connFlag" data-state="wait">● 연결 확인 중...</span>
       </div>
-      <div class="topbar-actions">
-        <div class="view-tabs">
-          <button class="view-tab" id="tabBoard" type="button">스케줄보드</button>
-          <button class="view-tab" id="tabRaw" type="button">Raw Data</button>
-        </div>
-        <div class="controls">
-          <div class="notice-wrap">
-            <span class="conn-flag notice-tag" aria-hidden="true">🔴 안성센터 알림</span>
-            <div class="notice-box" id="noticeBox" tabindex="0" role="button" title="클릭해서 안성 알림을 편집하세요">
-              <div class="notice-lines" id="noticeLines">
-                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText1"></span></div>
-                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText2"></span></div>
-                <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText3"></span></div>
-              </div>
+      <div class="topbar-right">
+        <div class="notice-wrap">
+          <span class="conn-flag notice-tag" aria-hidden="true">🔴 안성센터 알림</span>
+          <div class="notice-box" id="noticeBox" tabindex="0" role="button" title="클릭해서 안성 알림을 편집하세요">
+            <div class="notice-lines" id="noticeLines">
+              <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText1"></span></div>
+              <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText2"></span></div>
+              <div class="notice-line"><span class="notice-num"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg></span><span class="notice-text" id="noticeText3"></span></div>
             </div>
           </div>
-          <div class="week-nav">
-            <button id="prevWeek" title="이전 주">◀</button>
-            <span class="week-range num" id="weekRange">-</span>
-            <button id="thisWeek" title="이번 주">오늘</button>
-            <button id="nextWeek" title="다음 주">▶</button>
+        </div>
+        <div class="topbar-actions">
+          <div class="view-tabs">
+            <button class="view-tab" id="tabBoard" type="button">스케줄보드</button>
+            <button class="view-tab" id="tabRaw" type="button">Raw Data</button>
           </div>
-          <div class="search-box">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="searchInput" placeholder="매출처·평량·지종·등록자 검색" />
+          <div class="controls">
+            <div class="week-nav">
+              <button id="prevWeek" title="이전 주">◀</button>
+              <span class="week-range num" id="weekRange">-</span>
+              <button id="thisWeek" title="이번 주">오늘</button>
+              <button id="nextWeek" title="다음 주">▶</button>
+            </div>
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="searchInput" placeholder="매출처·평량·지종·등록자 검색" />
+            </div>
+            <button class="btn primary" id="openPaste">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              카드 생성
+            </button>
           </div>
-          <button class="btn primary" id="openPaste">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-            카드 생성
-          </button>
         </div>
       </div>
     </div>
